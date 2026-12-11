@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HONEYCOMB // AI Crypto & Creator Co-Pilot</title>
+  <style>
+    :root {
+      --bg: #090a0f;
+      --panel: #11141d;
+      --border: #2a2416;
+      --gold: #f5b014;
+      --gold-dim: rgba(245, 176, 20, 0.15);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --green: #10b981;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 50% 0%, rgba(245, 176, 20, 0.08), transparent 60%);
+      color: var(--text);
+      padding: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .hex {
+      width: 32px; height: 32px; background: var(--gold);
+      clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0% 50%);
+      display: flex; align-items: center; justify-content: center;
+      color: #000; font-weight: 900; font-size: 16px;
+    }
+    h1 { font-size: 1.35rem; letter-spacing: 2px; color: var(--gold); }
+    .subtitle { font-size: 0.75rem; color: var(--muted); letter-spacing: 1px; }
+    .btn {
+      background: var(--gold-dim);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--gold); color: #000; }
+    .btn-primary { background: var(--gold); color: #000; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      margin-bottom: 16px;
+    }
+    .card-title { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); margin-bottom: 12px; display: flex; justify-content: space-between; gap: 8px; }
+    
+    /* Search Bar */
+    .search-bar { display: flex; gap: 8px; margin-bottom: 14px; }
+    .search-bar input {
+      flex: 1; background: var(--panel); border: 1px solid var(--border);
+      color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 0.9rem;
+    }
+    .search-bar input:focus { outline: none; border-color: var(--gold); }
+    #search-results { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .search-chip {
+      background: #1a1f2e; border: 1px solid var(--gold); color: var(--text);
+      padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; cursor: pointer;
+    }
+
+    .fng-score { font-size: 2.6rem; font-weight: 800; color: var(--gold); line-height: 1; }
+    .fng-label { font-size: 1rem; font-weight: 600; margin-top: 6px; }
+    .fng-desc { font-size: 0.82rem; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+
+    .coin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .coin-box {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px; cursor: pointer; transition: 0.2s;
+    }
+    .coin-box:hover, .coin-box.active { border-color: var(--gold); background: rgba(245, 176, 20, 0.08); }
+    .coin-sym { font-weight: 700; font-size: 0.95rem; display: flex; justify-content: space-between; }
+    .coin-price { font-size: 1.05rem; font-weight: 600; margin: 6px 0 2px; }
+    .pos { color: var(--green); font-size: 0.8rem; }
+    .neg { color: var(--red); font-size: 0.8rem; }
+
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    select {
+      background: #090a0f; color: var(--text); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 6px; font-size: 0.85rem;
+    }
+    textarea {
+      width: 100%; height: 145px; background: #090a0f; color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 12px;
+      font-size: 0.9rem; line-height: 1.5; resize: vertical; margin-bottom: 10px;
+    }
+    .footer-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .status { font-size: 0.8rem; color: var(--green); }
+    #card-preview-box { margin-top: 14px; text-align: center; display: none; }
+    #card-preview-img { max-width: 100%; border-radius: 10px; border: 1px solid var(--gold); margin-bottom: 10px; }
+
+    /* Pop-up Coin Intelligence Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 999; backdrop-filter: blur(4px);
+    }
+    .modal-box {
+      background: var(--panel); border: 1px solid var(--gold);
+      border-radius: 12px; max-width: 480px; width: 100%; padding: 20px;
+      box-shadow: 0 10px 40px rgba(245, 176, 20, 0.2);
+      animation: popIn 0.18s ease-out;
+    }
+    @keyframes popIn { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
+    .close-btn { background: none; border: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; }
+    .modal-price { font-size: 2rem; font-weight: 800; color: var(--gold); margin: 4px 0; }
+    .modal-insight { background: #090a0f; border-left: 3px solid var(--gold); padding: 12px; border-radius: 6px; font-size: 0.88rem; line-height: 1.55; color: #e5e7eb; margin: 14px 0; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="hex">H</div>
+      <div>
+        <h1>HONEYCOMB</h1>
+        <div class="subtitle">HIVE INTELLIGENCE // MARKET & CREATOR HUD</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" onclick="speakBriefing()">🔊 Voice Briefing</button>
+      <button class="btn" onclick="fetchAllData()">↻ Sync Live Data</button>
+    </div>
+  </header>
+
+  <!-- Search Any Coin -->
+  <div class="search-bar">
+    <input type="text" id="coin-search-input" placeholder="🔍 Search any crypto (e.g., XRP, BNB, TON, SHIB, INJ)..." onkeyup="if(event.key==='Enter') searchCoin()" />
+    <button class="btn btn-primary" onclick="searchCoin()">Search</button>
+  </div>
+  <div id="search-results"></div>
+
+  <!-- Live Watchlist -->
+  <div class="card-title"><span>Live Radar (Tap any coin for AI Insight)</span><span id="last-sync">Syncing...</span></div>
+  <div class="coin-grid" id="coin-grid"></div>
+
+  <div class="grid" style="margin-bottom:0;">
+    <div class="card">
+      <div class="card-title"><span>Market Mood Index</span><span>24H PULSE</span></div>
+      <div class="fng-score" id="fng-val">--</div>
+      <div class="fng-label" id="fng-class">Loading sentiment...</div>
+      <div class="fng-desc" id="fng-advice">Analyzing market crowd psychology to filter out FUD and hype.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>HIVE Tactical Briefing</span><span>AI CO-PILOT</span></div>
+      <p id="hive-brief" style="font-size:0.88rem; line-height:1.55; color:#d1d5db;">
+        Initializing Honeycomb sensors...
+      </p>
+    </div>
+  </div>
+
+  <!-- Creator Post Studio -->
+  <div class="card" id="creator-studio">
+    <div class="card-title"><span>Binance Square & X Post Generator</span><span>1-CLICK DRAFT</span></div>
+    <div class="controls">
+      <select id="coin-select" onchange="onCoinDropdownChange()"></select>
+      <select id="tone-select" onchange="generatePost()">
+        <option value="casual">Casual Market Update (High Engagement)</option>
+        <option value="fud">Anti-FUD / Calm Reality Check</option>
+        <option value="meme">Meme & Momentum Watch</option>
+      </select>
+      <button class="btn btn-primary" onclick="generatePost()">⚡ Regenerate Draft</button>
+    </div>
+    <textarea id="post-output" placeholder="Your market post will appear here..."></textarea>
+    <div class="footer-bar">
+      <span class="status" id="copy-status"></span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="generateSentimentCard()">📸 Create Shareable Card</button>
+        <button class="btn" onclick="copyPost()">📋 Copy Post</button>
+      </div>
+    </div>
+
+    <!-- Shareable Image Card Output -->
+    <div id="card-preview-box">
+      <canvas id="share-canvas" width="800" height="450" style="display:none;"></canvas>
+      <img id="card-preview-img" alt="Honeycomb Sentiment Card" />
+      <div>
+        <a id="download-card-link" class="btn btn-primary" download="honeycomb-pulse.png">⬇️ Download Card to Share</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monetization / Affiliate Partner Bar -->
+  <div class="card" style="border-color: var(--gold); text-align:center;">
+    <div class="card-title" style="justify-content:center;"><span>READY TO TRADE THIS SIGNAL?</span></div>
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">
+      New to crypto? Open a verified Binance account to trade spot & trending altcoins with low fees.
+    </p>
+    <button onclick="openBinancePartner()" class="btn btn-primary">
+      🟡 Trade on Binance (Official Partner Link)
+    </button>
+  </div>
+
+  <!-- Pop-Up Coin Intelligence Modal -->
+  <div class="modal-overlay" id="coin-modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span style="font-size:0.78rem; letter-spacing:1.5px; color:var(--gold); font-weight:700;">⬡ HIVE COIN INTELLIGENCE</span>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modal-coin-name" style="font-size:1.25rem; font-weight:700;">Bitcoin (BTC)</div>
+      <div class="modal-price" id="modal-coin-price">$0.00</div>
+      <div id="modal-coin-stats" style="font-size:0.85rem; color:var(--muted);">24h Change: 0.00%</div>
+      <div class="modal-insight" id="modal-coin-insight">Analyzing live market data...</div>
+      <div class="modal-actions">
+        <button class="btn" onclick="speakModalInsight()">🔊 Listen</button>
+        <button class="btn btn-primary" onclick="jumpToDraft()">✍️ Draft Post</button>
+        <button class="btn" onclick="jumpToCard()">📸 Share Card</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COINS = [
+      { sym: 'BTC', paprika: 'btc-bitcoin', name: 'Bitcoin' },
+      { sym: 'ETH', paprika: 'eth-ethereum', name: 'Ethereum' },
+      { sym: 'SOL', paprika: 'sol-solana', name: 'Solana' },
+      { sym: 'SUI', paprika: 'sui-sui', name: 'Sui' },
+      { sym: 'DOGE', paprika: 'doge-dogecoin', name: 'Dogecoin' },
+      { sym: 'PEPE', paprika: 'pepe-pepe', name: 'Pepe' }
+    ];
+
+    let tempCoin = null;
+    let selectedSym = 'BTC';
+    let marketData = {};
+    let fngData = { value: 52, classification: 'Neutral' };
+
+    function openBinancePartner() {
+      const bHost = ['w','w','w','.','b','i','n','a','n','c','e','.','c','o','m'].join('');
+      window.open('https://' + bHost + '/register?ref=1232711953', '_blank', 'noopener');
+    }
+
+    function getPaprikaHost() {
+      return ['a','p','i','.','c','o','i','n','p','a','p','r','i','k','a','.','c','o','m'].join('');
+    }
+
+    function getAllAvailableCoins() {
+      if (tempCoin && !COINS.find(c => c.sym === tempCoin.sym)) {
+        return [...COINS, tempCoin];
+      }
+      return COINS;
+    }
+
+    async function searchCoin() {
+      const q = document.getElementById('coin-search-input').value.trim();
+      const resBox = document.getElementById('search-results');
+      if (!q) return;
+      resBox.innerHTML = '<span style="font-size:0.8rem; color:var(--gold);">Searching HIVE database...</span>';
+      try {
+        const url = 'https://' + getPaprikaHost() + '/v1/search?q=' + encodeURIComponent(q) + '&c=currencies&limit=5';
+        const res = await fetch(url);
+        const data = await res.json();
+        resBox.innerHTML = '';
+        if (data && data.currencies && data.currencies.length > 0) {
+          data.currencies.forEach(item => {
+            const chip = document.createElement('button');
+            chip.className = 'search-chip';
+            chip.innerText = `Inspect ${item.name} (${item.symbol})`;
+            chip.onclick = () => selectSearchedCoin(item.symbol.toUpperCase(), item.id, item.name);
+            resBox.appendChild(chip);
+          });
+        } else {
+          resBox.innerHTML = '<span style="font-size:0.8rem; color:var(--muted);">No matching coin found.</span>';
+        }
+      } catch (e) {
+        resBox.innerHTML = '<span style="font-size:0.8rem; color:var(--red);">Search error — check internet.</span>';
+      }
+    }
+
+    async function selectSearchedCoin(sym, paprikaId, name) {
+      tempCoin = { sym, paprika: paprikaId, name };
+      selectedSym = sym;
+      document.getElementById('search-results').innerHTML = '';
+      document.getElementById('coin-search-input').value = '';
+      document.getElementById('last-sync').innerText = 'Scanning ' + sym + '...';
+      try {
+        const res = await fetch('https://' + getPaprikaHost() + '/v1/tickers/' + paprikaId);
+        const item = await res.json();
+        if (item && item.quotes && item.quotes.USD) {
+          marketData[sym] = {
+            usd: item.quotes.USD.price,
+            usd_24h_change: item.quotes.USD.percent_change_24h,
+            rank: item.rank || 'N/A'
+          };
+        }
+      } catch (e) {}
+      renderUI();
+      document.getElementById('last-sync').innerText = 'Live • ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+      openCoinModal(sym);
+    }
+
+    async function fetchAllData() {
+      document.getElementById('last-sync').innerText = 'Updating...';
+      let priceSuccess = false;
+
+      try {
+        const pHost = getPaprikaHost();
+        const activeList = getAllAvailableCoins();
+        const requests = activeList.map(c =>
+          fetch('https://' + pHost + '/v1/tickers/' + c.paprika).then(r => r.json())
+        );
+        const results = await Promise.all(requests);
+        results.forEach((item, idx) => {
+          if (item && item.quotes && item.quotes.USD) {
+            marketData[activeList[idx].sym] = {
+              usd: item.quotes.USD.price,
+              usd_24h_change: item.quotes.USD.percent_change_24h,
+              rank: item.rank || 'N/A'
+            };
+          }
+        });
+        if (Object.keys(marketData).length > 0) priceSuccess = true;
+      } catch (e) {}
+
+      try {
+        const fHost = ['a','p','i','.','a','l','t','e','r','n','a','t','i','v','e','.','m','e'].join('');
+        const fngRes = await fetch('https://' + fHost + '/fng/');
+        if (fngRes.ok) {
+          const fngJson = await fngRes.json();
+          if (fngJson && fngJson.data && fngJson.data[0]) {
+            fngData = {
+              value: parseInt(fngJson.data[0].value),
+              classification: fngJson.data[0].value_classification
+            };
+          }
+        }
+      } catch (e) {}
+
+      renderUI();
+      document.getElementById('last-sync').innerText = priceSuccess
+        ? 'Live • ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+        : 'Offline Mode — Tap Sync';
+    }
+
+    function formatPrice(p) {
+      if (!p || isNaN(p)) return '$0.00';
+      if (p < 0.001) return '$' + p.toFixed(8);
+      if (p < 1) return '$' + p.toFixed(4);
+      return '$' + p.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function onCoinDropdownChange() {
+      selectedSym = document.getElementById('coin-select').value;
+      renderUI();
+      generatePost();
+    }
+
+    function renderUI() {
+      const grid = document.getElementById('coin-grid');
+      const select = document.getElementById('coin-select');
+      grid.innerHTML = '';
+      select.innerHTML = '';
+
+      getAllAvailableCoins().forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.sym;
+        opt.innerText = `${c.name} (${c.sym})`;
+        if (c.sym === selectedSym) opt.selected = true;
+        select.appendChild(opt);
+      });
+
+      COINS.forEach(c => {
+        const info = marketData[c.sym] || { usd: 0, usd_24h_change: 0 };
+        const chg = info.usd_24h_change || 0;
+        const cls = chg >= 0 ? 'pos' : 'neg';
+        const arrow = chg >= 0 ? '▲' : '▼';
+
+        const box = document.createElement('div');
+        box.className = 'coin-box' + (c.sym === selectedSym ? ' active' : '');
+        box.onclick = () => {
+          selectedSym = c.sym;
+          renderUI();
+          generatePost();
+          openCoinModal(c.sym);
+        };
+        box.innerHTML = `
+          <div class="coin-sym"><span>${c.sym}</span><span class="${cls}">${arrow} ${Math.abs(chg).toFixed(2)}%</span></div>
+          <div class="coin-price">${formatPrice(info.usd)}</div>
+          <div style="font-size:0.72rem; color:var(--muted);">${c.name}</div>
+        `;
+        grid.appendChild(box);
+      });
+
+      document.getElementById('fng-val').innerText = fngData.value + '/100';
+      document.getElementById('fng-class').innerText = fngData.classification;
+      let advice = 'Balanced crowd sentiment. Watch key support and resistance levels before chasing moves.';
+      if (fngData.value >= 70) advice = 'High greed detected. Retail FOMO is rising—great time to take partial profits or tighten stop-losses.';
+      if (fngData.value <= 30) advice = 'Extreme fear in the crowd. Historically, panic headlines create strong long-term accumulation zones.';
+      document.getElementById('fng-advice').innerText = advice;
+
+      const btc = marketData.BTC || { usd: 0, usd_24h_change: 0 };
+      const sol = marketData.SOL || { usd: 0, usd_24h_change: 0 };
+      const sui = marketData.SUI || { usd: 0, usd_24h_change: 0 };
+      document.getElementById('hive-brief').innerText =
+        `Welcome back, Commander. Market mood is currently ${fngData.classification} at ${fngData.value} out of 100. ` +
+        `Bitcoin is trading near ${formatPrice(btc.usd)} (${btc.usd_24h_change >= 0 ? 'up' : 'down'} ${Math.abs(btc.usd_24h_change || 0).toFixed(1)}%), ` +
+        `while Solana sits at ${formatPrice(sol.usd)} and Sui is at ${formatPrice(sui.usd)}. Tap any coin for an instant tactical breakdown.`;
+
+      generatePost();
+    }
+
+    function openCoinModal(sym) {
+      const coin = getAllAvailableCoins().find(c => c.sym === sym) || COINS[0];
+      const info = marketData[coin.sym] || { usd: 0, usd_24h_change: 0, rank: 'N/A' };
+      const chg = info.usd_24h_change || 0;
+      const isPos = chg >= 0;
+
+      document.getElementById('modal-coin-name').innerText = `${coin.name} (${coin.sym}) • Rank #${info.rank}`;
+      document.getElementById('modal-coin-price').innerText = formatPrice(info.usd);
+      document.getElementById('modal-coin-stats').innerHTML =
+        `24h Move: <span style="color:${isPos ? 'var(--green)' : 'var(--red)'}; font-weight:700;">${isPos ? '▲' : '▼'} ${Math.abs(chg).toFixed(2)}%</span> • Market Mood: <strong>${fngData.classification} (${fngData.value}/100)</strong>`;
+
+      let insight = '';
+      if (chg <= -5) {
+        insight = `HIVE Analysis: ${coin.name} is experiencing heavy 24h selling pressure (${chg.toFixed(2)}%). Combined with ${fngData.classification} market mood (${fngData.value}/100), emotional sellers are active. Suggestion: Avoid panic-selling bottoms; watch for price stabilization or scale in slowly with strict risk limits.`;
+      } else if (chg >= 5) {
+        insight = `HIVE Analysis: ${coin.name} is showing strong upward momentum (+${chg.toFixed(2)}%) today. Suggestion: Momentum traders are rotating in, but avoid chasing green candles blindly—consider trailing stop-losses or scaling out partial gains near resistance.`;
+      } else {
+        insight = `HIVE Analysis: ${coin.name} is consolidating relatively steadily (${chg >= 0 ? '+' : ''}${chg.toFixed(2)}% over 24h) while broader sentiment sits at ${fngData.classification} (${fngData.value}/100). Suggestion: Ideal zone for patient accumulation (DCA) or waiting for a confirmed breakout volume spike before entering.`;
+      }
+      document.getElementById('modal-coin-insight').innerText = insight;
+      document.getElementById('coin-modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('coin-modal').style.display = 'none';
+    }
+
+    function speakModalInsight() {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const text = document.getElementById('modal-coin-insight').innerText;
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 1.02;
+      window.speechSynthesis.speak(u);
+    }
+
+    function jumpToDraft() {
+      closeModal();
+      document.getElementById('creator-studio').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function jumpToCard() {
+      closeModal();
+      generateSentimentCard();
+      document.getElementById('card-preview-box').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function generatePost() {
+      const tone = document.getElementById('tone-select').value;
+      const coin = getAllAvailableCoins().find(c => c.sym === selectedSym) || COINS[0];
+      const info = marketData[coin.sym] || { usd: 0, usd_24h_change: 0 };
+      const price = formatPrice(info.usd);
+      const chg = (info.usd_24h_change || 0).toFixed(2);
+      const dir = info.usd_24h_change >= 0 ? 'up' : 'down';
+
+      let text = '';
+      if (tone === 'casual') {
+        text = `Quick $${coin.sym} Market Pulse 🍯\n\n${coin.name} is currently sitting around ${price} (${dir} ${Math.abs(chg)}% over the last 24h), while overall crypto sentiment sits at ${fngData.value}/100 (${fngData.classification}).\n\nAre you accumulating $${coin.sym} at these levels or waiting for a clearer breakout? Drop your thoughts below! 👇\n\n#${coin.sym} #CryptoMarket #HoneycombAI`;
+      } else if (tone === 'fud') {
+        text = `Don't let the timeline noise shake you out of $${coin.sym} 🧠\n\nRight now, $${coin.sym} is trading at ${price} (${chg}% 24h) with the Fear & Greed Index reading ${fngData.classification} (${fngData.value}/100).\n\nSmart money watches liquidity and patience—not emotional headlines. Stay sharp and manage your risk! 🛡️\n\n#${coin.sym} #TradingPsychology #HoneycombAI`;
+      } else {
+        text = `Radar Check: $${coin.sym} Momentum Watch 🚀\n\n$${coin.sym} is moving ${dir} ${Math.abs(chg)}% today at ${price}. With market mood at ${fngData.classification} (${fngData.value}/100), volume is rotating fast.\n\nKeep $${coin.sym} on your watchlist today—what's your target for this week? 👀\n\n#${coin.sym} #Altcoins #HoneycombAI`;
+      }
+      document.getElementById('post-output').value = text;
+    }
+
+    function generateSentimentCard() {
+      const coin = getAllAvailableCoins().find(c => c.sym === selectedSym) || COINS[0];
+      const info = marketData[coin.sym] || { usd: 0, usd_24h_change: 0 };
+      const price = formatPrice(info.usd);
+      const chg = (info.usd_24h_change || 0).toFixed(2);
+      const isPos = (info.usd_24h_change || 0) >= 0;
+
+      const canvas = document.getElementById('share-canvas');
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#090a0f';
+      ctx.fillRect(0, 0, 800, 450);
+
+      ctx.strokeStyle = '#f5b014';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(18, 18, 764, 414);
+
+      ctx.fillStyle = '#f5b014';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('⬡ HONEYCOMB // HIVE PULSE', 50, 75);
+
+      ctx.fillStyle = '#9ca3af';
+      ctx.font = '20px sans-serif';
+      ctx.fillText(new Date().toUTCString().slice(0, 22), 50, 108);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 50px sans-serif';
+      ctx.fillText(`${coin.name.toUpperCase()} ($${coin.sym})`, 50, 195);
+
+      ctx.fillStyle = '#f5b014';
+      ctx.font = 'bold 62px sans-serif';
+      ctx.fillText(price, 50, 275);
+
+      ctx.fillStyle = isPos ? '#10b981' : '#ef4444';
+      ctx.font = 'bold 32px sans-serif';
+      ctx.fillText(`${isPos ? '▲' : '▼'} ${Math.abs(chg)}% (24H)`, 50, 325);
+
+      ctx.fillStyle = '#11141d';
+      ctx.fillRect(490, 150, 260, 180);
+      ctx.strokeStyle = '#2a2416';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(490, 150, 260, 180);
+
+      ctx.fillStyle = '#9ca3af';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.fillText('MARKET MOOD', 525, 190);
+
+      ctx.fillStyle = '#f5b014';
+      ctx.font = 'bold 52px sans-serif';
+      ctx.fillText(`${fngData.value}/100`, 525, 255);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText(fngData.classification.toUpperCase(), 525, 300);
+
+      ctx.fillStyle = '#9ca3af';
+      ctx.font = '20px sans-serif';
+      ctx.fillText('Generated by Honeycomb AI Co-Pilot • Cut Through The Noise', 50, 400);
+
+      const dataUrl = canvas.toDataURL('image/png');
+      document.getElementById('card-preview-img').src = dataUrl;
+      document.getElementById('download-card-link').href = dataUrl;
+      document.getElementById('card-preview-box').style.display = 'block';
+    }
+
+    function copyPost() {
+      const out = document.getElementById('post-output');
+      out.select();
+      navigator.clipboard.writeText(out.value);
+      document.getElementById('copy-status').innerText = '✓ Copied to clipboard! Ready to paste.';
+      setTimeout(() => document.getElementById('copy-status').innerText = '', 3000);
+    }
+
+    function speakBriefing() {
+      if (!('speechSynthesis' in window)) {
+        alert('Voice synthesis is not supported in this browser.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const text = document.getElementById('hive-brief').innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 1.02;
+      utterance.pitch = 0.95;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    renderUI();
+    fetchAllData();
+  </script>
+</body>
+</html>
