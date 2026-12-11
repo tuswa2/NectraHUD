@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NectraHUD is a free AI crypto market sentiment co-pilot, live radar, and post generator." />
   <title>NECTRAHUD // AI Crypto & Creator Co-Pilot</title>
   <style>
     :root {
@@ -143,7 +144,7 @@
       <div class="hex">N</div>
       <div>
         <h1>NECTRAHUD</h1>
-        <div class="subtitle">HIVE INTELLIGENCE // MARKET & CREATOR HUD</div>
+        <div class="subtitle" id="hud-clock">HIVE INTELLIGENCE // INITIALIZING CLOCK...</div>
       </div>
     </div>
     <div style="display:flex; gap:8px;">
@@ -315,12 +316,12 @@
         }
       } catch (e) {}
       renderUI();
-      document.getElementById('last-sync').innerText = 'Live • ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+      document.getElementById('last-sync').innerText = 'LIVE • ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit', second:'2-digit'});
       openCoinModal(sym);
     }
 
     async function fetchAllData() {
-      document.getElementById('last-sync').innerText = 'Updating...';
+      document.getElementById('last-sync').innerText = 'Syncing...';
       let priceSuccess = false;
 
       try {
@@ -358,7 +359,7 @@
 
       renderUI();
       document.getElementById('last-sync').innerText = priceSuccess
-        ? 'Live • ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+        ? 'LIVE • ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit', second:'2-digit'})
         : 'Offline Mode — Tap Sync';
     }
 
@@ -581,9 +582,22 @@
       window.speechSynthesis.speak(utterance);
     }
 
+    function updateHudClock() {
+      const clockEl = document.getElementById('hud-clock');
+      if (clockEl) {
+        clockEl.innerText = 'HIVE INTELLIGENCE // LIVE TIME: ' + new Date().toLocaleTimeString();
+      }
+    }
+
+    updateHudClock();
+    setInterval(updateHudClock, 1000);
+    setInterval(fetchAllData, 60000);
+
     renderUI();
     fetchAllData();
   </script>
 </body>
 </html>
+
+
 
