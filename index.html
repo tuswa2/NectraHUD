@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HONEYCOMB // AI Crypto & Creator Co-Pilot</title>
+  <title>NECTRAHUD // AI Crypto & Creator Co-Pilot</title>
   <style>
     :root {
       --bg: #090a0f;
@@ -140,9 +140,9 @@
 
   <header>
     <div class="brand">
-      <div class="hex">H</div>
+      <div class="hex">N</div>
       <div>
-        <h1>HONEYCOMB</h1>
+        <h1>NECTRAHUD</h1>
         <div class="subtitle">HIVE INTELLIGENCE // MARKET & CREATOR HUD</div>
       </div>
     </div>
@@ -174,7 +174,7 @@
     <div class="card">
       <div class="card-title"><span>HIVE Tactical Briefing</span><span>AI CO-PILOT</span></div>
       <p id="hive-brief" style="font-size:0.88rem; line-height:1.55; color:#d1d5db;">
-        Initializing Honeycomb sensors...
+        Initializing NectraHUD sensors...
       </p>
     </div>
   </div>
@@ -203,9 +203,9 @@
     <!-- Shareable Image Card Output -->
     <div id="card-preview-box">
       <canvas id="share-canvas" width="800" height="450" style="display:none;"></canvas>
-      <img id="card-preview-img" alt="Honeycomb Sentiment Card" />
+      <img id="card-preview-img" alt="NectraHUD Sentiment Card" />
       <div>
-        <a id="download-card-link" class="btn btn-primary" download="honeycomb-pulse.png">⬇️ Download Card to Share</a>
+        <a id="download-card-link" class="btn btn-primary" download="nectrahud-pulse.png">⬇️ Download Card to Share</a>
       </div>
     </div>
   </div>
@@ -225,7 +225,7 @@
   <div class="modal-overlay" id="coin-modal" onclick="if(event.target===this) closeModal()">
     <div class="modal-box">
       <div class="modal-header">
-        <span style="font-size:0.78rem; letter-spacing:1.5px; color:var(--gold); font-weight:700;">⬡ HIVE COIN INTELLIGENCE</span>
+        <span style="font-size:0.78rem; letter-spacing:1.5px; color:var(--gold); font-weight:700;">⬡ NECTRAHUD // HIVE INTELLIGENCE</span>
         <button class="close-btn" onclick="closeModal()">✕</button>
       </div>
       <div id="modal-coin-name" style="font-size:1.25rem; font-weight:700;">Bitcoin (BTC)</div>
@@ -486,11 +486,11 @@
 
       let text = '';
       if (tone === 'casual') {
-        text = `Quick $${coin.sym} Market Pulse 🍯\n\n${coin.name} is currently sitting around ${price} (${dir} ${Math.abs(chg)}% over the last 24h), while overall crypto sentiment sits at ${fngData.value}/100 (${fngData.classification}).\n\nAre you accumulating $${coin.sym} at these levels or waiting for a clearer breakout? Drop your thoughts below! 👇\n\n#${coin.sym} #CryptoMarket #HoneycombAI`;
+        text = `Quick $${coin.sym} Market Pulse 🍯\n\n${coin.name} is currently sitting around ${price} (${dir} ${Math.abs(chg)}% over the last 24h), while overall crypto sentiment sits at ${fngData.value}/100 (${fngData.classification}).\n\nAre you accumulating $${coin.sym} at these levels or waiting for a clearer breakout? Drop your thoughts below! 👇\n\n#${coin.sym} #CryptoMarket #NectraHUD`;
       } else if (tone === 'fud') {
-        text = `Don't let the timeline noise shake you out of $${coin.sym} 🧠\n\nRight now, $${coin.sym} is trading at ${price} (${chg}% 24h) with the Fear & Greed Index reading ${fngData.classification} (${fngData.value}/100).\n\nSmart money watches liquidity and patience—not emotional headlines. Stay sharp and manage your risk! 🛡️\n\n#${coin.sym} #TradingPsychology #HoneycombAI`;
+        text = `Don't let the timeline noise shake you out of $${coin.sym} 🧠\n\nRight now, $${coin.sym} is trading at ${price} (${chg}% 24h) with the Fear & Greed Index reading ${fngData.classification} (${fngData.value}/100).\n\nSmart money watches liquidity and patience—not emotional headlines. Stay sharp and manage your risk! 🛡️\n\n#${coin.sym} #TradingPsychology #NectraHUD`;
       } else {
-        text = `Radar Check: $${coin.sym} Momentum Watch 🚀\n\n$${coin.sym} is moving ${dir} ${Math.abs(chg)}% today at ${price}. With market mood at ${fngData.classification} (${fngData.value}/100), volume is rotating fast.\n\nKeep $${coin.sym} on your watchlist today—what's your target for this week? 👀\n\n#${coin.sym} #Altcoins #HoneycombAI`;
+        text = `Radar Check: $${coin.sym} Momentum Watch 🚀\n\n$${coin.sym} is moving ${dir} ${Math.abs(chg)}% today at ${price}. With market mood at ${fngData.classification} (${fngData.value}/100), volume is rotating fast.\n\nKeep $${coin.sym} on your watchlist today—what's your target for this week? 👀\n\n#${coin.sym} #Altcoins #NectraHUD`;
       }
       document.getElementById('post-output').value = text;
     }
@@ -514,7 +514,7 @@
 
       ctx.fillStyle = '#f5b014';
       ctx.font = 'bold 28px sans-serif';
-      ctx.fillText('⬡ HONEYCOMB // HIVE PULSE', 50, 75);
+      ctx.fillText('⬡ NECTRAHUD // HIVE PULSE', 50, 75);
 
       ctx.fillStyle = '#9ca3af';
       ctx.font = '20px sans-serif';
@@ -552,7 +552,7 @@
 
       ctx.fillStyle = '#9ca3af';
       ctx.font = '20px sans-serif';
-      ctx.fillText('Generated by Honeycomb AI Co-Pilot • Cut Through The Noise', 50, 400);
+      ctx.fillText('Generated by NectraHUD AI Co-Pilot • Cut Through The Noise', 50, 400);
 
       const dataUrl = canvas.toDataURL('image/png');
       document.getElementById('card-preview-img').src = dataUrl;
@@ -586,3 +586,4 @@
   </script>
 </body>
 </html>
+
